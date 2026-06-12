@@ -1,0 +1,1880 @@
+?<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تراث مصر — رحلة عبر الزمن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #D4A847;
+            --gold-light: #F0D58C;
+            --gold-dark: #A07C2E;
+            --bg-deep: #0A0A0F;
+            --bg-card: rgba(20, 20, 30, 0.85);
+            --text: #E8E0D0;
+            --text-muted: #8A8278;
+            --accent-blue: #1A3A5C;
+            --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--gold-dark) var(--bg-deep); }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Stars */
+        .stars-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        .star {
+            position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 0; right: 0; left: 0; z-index: 1000;
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.5s var(--transition-smooth); backdrop-filter: blur(0px);
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.92); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 168, 71, 0.15); padding: 0.7rem 2rem;
+        }
+        .logo {
+            font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold);
+            text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .logo-icon { width: 36px; height: 36px; fill: var(--gold); }
+        .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+            transition: color 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; right: 0; width: 0; height: 2px;
+            background: var(--gold); transition: width 0.4s var(--transition-smooth);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        /* Hero */
+        .hero {
+            position: relative; height: 100vh; display: flex; align-items: center;
+            justify-content: center; text-align: center; overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; z-index: 1; }
+        .hero-bg canvas { width: 100%; height: 100%; }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 2;
+            background: linear-gradient(180deg, rgba(10,10,15,0.4) 0%, rgba(10,10,15,0.6) 50%, var(--bg-deep) 100%);
+        }
+        .hero-content { position: relative; z-index: 3; max-width: 900px; padding: 0 2rem; }
+        .hero-subtitle {
+            font-size: 1rem; color: var(--gold); letter-spacing: 6px; text-transform: uppercase;
+            margin-bottom: 1rem; opacity: 0; transform: translateY(30px);
+            animation: fadeUp 1s 0.5s var(--transition-smooth) forwards;
+        }
+        .hero-title {
+            font-family: 'Amiri', serif; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700;
+            line-height: 1.3; margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            opacity: 0; transform: translateY(30px); animation: fadeUp 1s 0.8s var(--transition-smooth) forwards;
+        }
+        .hero-desc {
+            font-size: 1.15rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem;
+            opacity: 0; transform: translateY(30px); animation: fadeUp 1s 1.1s var(--transition-smooth) forwards;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.9rem 2.5rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--bg-deep);
+            text-decoration: none; font-weight: 700; font-size: 1.05rem; border-radius: 50px;
+            transition: all 0.4s var(--transition-smooth);
+            opacity: 0; transform: translateY(30px); animation: fadeUp 1s 1.4s var(--transition-smooth) forwards;
+        }
+        .hero-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 40px rgba(212,168,71,0.35); }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 3;
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            opacity: 0; animation: fadeUp 1s 2s var(--transition-smooth) forwards;
+        }
+        .scroll-indicator span { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px; }
+        .scroll-line {
+            width: 1px; height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.5); opacity: 0.5; } }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Journey Section */
+        .journey-section { position: relative; padding: 6rem 2rem; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag {
+            display: inline-block; font-size: 0.8rem; color: var(--gold); letter-spacing: 4px;
+            text-transform: uppercase; border: 1px solid rgba(212,168,71,0.3);
+            padding: 0.4rem 1.2rem; border-radius: 30px; margin-bottom: 1rem;
+        }
+        .section-title { font-family: 'Amiri', serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--text); }
+
+        /* Monument Cards */
+        .monuments-track { position: relative; max-width: 1300px; margin: 0 auto; }
+        .monument-card {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+            margin-bottom: 8rem; opacity: 0; transform: translateY(80px);
+            transition: all 1s var(--transition-smooth);
+        }
+        .monument-card.visible { opacity: 1; transform: translateY(0); }
+        .monument-card:nth-child(even) { direction: ltr; }
+        .monument-card:nth-child(even) .card-text { direction: rtl; }
+        .card-visual {
+            position: relative; border-radius: 20px; overflow: hidden;
+            aspect-ratio: 4/3; background: var(--bg-card);
+        }
+        .card-visual-inner {
+            width: 100%; height: 100%; display: flex; align-items: center;
+            justify-content: center; position: relative; overflow: hidden;
+        }
+        .card-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s var(--transition-smooth);
+        }
+        .monument-card:hover .card-img { transform: scale(1.08); }
+        .card-visual::after {
+            content: ''; position: absolute; inset: 0; border-radius: 20px;
+            border: 1px solid rgba(212,168,71,0.15); pointer-events: none;
+            background: linear-gradient(180deg, transparent 50%, rgba(10,10,15,0.5) 100%);
+        }
+        .card-visual .glow {
+            position: absolute; width: 200px; height: 200px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,168,71,0.15), transparent 70%);
+            pointer-events: none; transition: all 0.5s;
+        }
+        .card-text { padding: 1rem 0; }
+        .card-era { font-size: 0.85rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .card-title { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--text); margin-bottom: 1rem; line-height: 1.4; }
+        .card-desc { color: var(--text-muted); font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem; }
+        .card-facts { display: flex; gap: 2rem; flex-wrap: wrap; }
+        .fact { text-align: center; }
+        .fact-value { font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+        .fact-label { font-size: 0.78rem; color: var(--text-muted); }
+        .card-explore {
+            display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem;
+            color: var(--gold); text-decoration: none; font-weight: 500; transition: gap 0.3s;
+        }
+        .card-explore:hover { gap: 1rem; }
+        .card-explore svg { width: 20px; height: 20px; transform: rotate(180deg); }
+
+        /* Connection Lines */
+        .connection-line {
+            position: relative; height: 120px; max-width: 1300px; margin: -4rem auto;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .connection-line svg { width: 100%; height: 100%; overflow: visible; }
+        .connection-path {
+            fill: none; stroke: url(#goldGradient); stroke-width: 1.5;
+            stroke-dasharray: 8 6; opacity: 0.4; animation: dashFlow 20s linear infinite;
+        }
+        @keyframes dashFlow { to { stroke-dashoffset: -280; } }
+        .connection-dot { fill: var(--gold); filter: drop-shadow(0 0 6px rgba(212,168,71,0.6)); }
+
+        /* Dynamic Transition Showcase */
+        .transition-showcase {
+            position: relative; height: 100vh; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .scene-container { position: relative; width: 100%; height: 100%; }
+        .scene {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.95); transition: all 1.2s var(--transition-smooth);
+            pointer-events: none;
+        }
+        .scene.active { opacity: 1; transform: scale(1); pointer-events: auto; }
+        .scene::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(10,10,15,0.5) 0%, rgba(10,10,15,0.7) 50%, rgba(10,10,15,0.9) 100%);
+        }
+        .scene-content { text-align: center; z-index: 2; position: relative; }
+        .scene-bg-art {
+            position: absolute; inset: 0;
+        }
+        .scene-bg-art img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .scene-title {
+            font-family: 'Amiri', serif; font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .scene-subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto; }
+        .scene-nav {
+            position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 1rem; z-index: 10;
+        }
+        .scene-dot {
+            width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold);
+            background: transparent; cursor: pointer; transition: all 0.4s;
+        }
+        .scene-dot.active { background: var(--gold); box-shadow: 0 0 15px rgba(212,168,71,0.5); }
+        .scene-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+            width: 50px; height: 50px; border-radius: 50%;
+            border: 1px solid rgba(212,168,71,0.3); background: rgba(10,10,15,0.6);
+            color: var(--gold); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s; backdrop-filter: blur(10px);
+        }
+        .scene-arrow:hover { background: rgba(212,168,71,0.15); border-color: var(--gold); }
+        .scene-arrow.prev { right: 2rem; }
+        .scene-arrow.next { left: 2rem; }
+
+        /* Stats */
+        .stats-section { padding: 6rem 2rem; position: relative; }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem; max-width: 1100px; margin: 0 auto;
+        }
+        .stat-card {
+            text-align: center; padding: 2.5rem 1.5rem; border-radius: 16px;
+            background: var(--bg-card); border: 1px solid rgba(212,168,71,0.08);
+            transition: all 0.4s var(--transition-smooth);
+        }
+        .stat-card:hover { border-color: rgba(212,168,71,0.25); transform: translateY(-5px); }
+        .stat-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .stat-value { font-size: 2.2rem; font-weight: 900; color: var(--gold); font-family: 'Tajawal', sans-serif; }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+
+        /* Quote */
+        .quote-section { padding: 6rem 2rem; text-align: center; position: relative; }
+        .quote-mark { font-size: 4rem; color: var(--gold); opacity: 0.3; font-family: 'Amiri', serif; line-height: 1; }
+        .quote-text {
+            font-family: 'Amiri', serif; font-size: clamp(1.3rem, 3vw, 2rem);
+            max-width: 700px; margin: 1rem auto; line-height: 1.8; color: var(--text);
+        }
+        .quote-author { color: var(--gold); font-size: 0.95rem; margin-top: 1rem; }
+
+        /* Footer */
+        footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(212,168,71,0.1); }
+        .footer-logo { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 0.5rem; }
+        .footer-text { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* Sand Particles */
+        .sand-particle {
+            position: fixed; width: 3px; height: 3px; background: var(--gold); border-radius: 50%;
+            pointer-events: none; z-index: 9999; opacity: 0;
+            animation: sandFloat 1.5s ease-out forwards;
+        }
+        @keyframes sandFloat {
+            0% { opacity: 0.8; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+        }
+
+        /* Loading */
+        .loading-screen {
+            position: fixed; inset: 0; z-index: 10000; background: var(--bg-deep);
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 2rem; transition: opacity 0.8s, visibility 0.8s;
+        }
+        .loading-screen.hidden { opacity: 0; visibility: hidden; }
+        .loader-eye { width: 80px; height: 80px; }
+        .loader-eye svg { width: 100%; height: 100%; }
+        .loader-text { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--gold); animation: pulse 1.5s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* Cursor Glow */
+        .cursor-glow {
+            position: fixed; width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,168,71,0.04), transparent 70%);
+            pointer-events: none; z-index: 1; transform: translate(-50%, -50%);
+            transition: left 0.3s ease-out, top 0.3s ease-out;
+        }
+
+        /* AI Chatbot */
+        .chat-toggle {
+            position: fixed; bottom: 2rem; left: 2rem; z-index: 9998;
+            width: 60px; height: 60px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-deep); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 25px rgba(212,168,71,0.4);
+            transition: all 0.4s var(--transition-smooth);
+        }
+        .chat-toggle:hover { transform: scale(1.1); box-shadow: 0 6px 35px rgba(212,168,71,0.55); }
+        .chat-toggle svg { width: 28px; height: 28px; transition: transform 0.3s; }
+        .chat-toggle.open svg { transform: rotate(90deg); }
+        .chat-toggle-badge {
+            position: absolute; top: -4px; right: -4px;
+            width: 18px; height: 18px; border-radius: 50%;
+            background: #e74c3c; color: #fff; font-size: 10px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        @keyframes badgePulse { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.2); } }
+
+        .chat-window {
+            position: fixed; bottom: 6rem; left: 2rem; z-index: 9997;
+            width: 380px; max-height: 520px; border-radius: 20px;
+            background: rgba(12,12,20,0.97); border: 1px solid rgba(212,168,71,0.2);
+            backdrop-filter: blur(20px); overflow: hidden;
+            display: flex; flex-direction: column;
+            transform: translateY(20px) scale(0.95); opacity: 0;
+            pointer-events: none; transition: all 0.4s var(--transition-smooth);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+        .chat-window.open {
+            transform: translateY(0) scale(1); opacity: 1; pointer-events: auto;
+        }
+
+        .chat-header {
+            padding: 1rem 1.2rem; display: flex; align-items: center; gap: 0.8rem;
+            background: linear-gradient(135deg, rgba(212,168,71,0.12), rgba(212,168,71,0.04));
+            border-bottom: 1px solid rgba(212,168,71,0.12);
+        }
+        .chat-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+        .chat-header-info h4 { font-size: 0.95rem; color: var(--gold); font-family: 'Amiri', serif; }
+        .chat-header-info span { font-size: 0.72rem; color: #4ade80; }
+
+        .chat-messages {
+            flex: 1; overflow-y: auto; padding: 1rem; display: flex;
+            flex-direction: column; gap: 0.8rem; max-height: 340px;
+            scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent;
+        }
+        .chat-msg {
+            max-width: 85%; padding: 0.7rem 1rem; border-radius: 16px;
+            font-size: 0.88rem; line-height: 1.7; animation: msgIn 0.3s var(--transition-smooth);
+        }
+        @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .chat-msg.bot {
+            align-self: flex-start; background: rgba(212,168,71,0.08);
+            border: 1px solid rgba(212,168,71,0.1); border-bottom-right-radius: 4px;
+        }
+        .chat-msg.user {
+            align-self: flex-end; background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-deep); font-weight: 500; border-bottom-left-radius: 4px;
+        }
+        .chat-typing {
+            display: flex; gap: 4px; padding: 0.7rem 1rem;
+            align-self: flex-start;
+        }
+        .chat-typing span {
+            width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+            animation: typingDot 1.4s ease-in-out infinite;
+        }
+        .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+        .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingDot { 0%,60%,100%{ opacity: 0.3; transform: translateY(0); } 30%{ opacity: 1; transform: translateY(-4px); } }
+
+        .chat-input-area {
+            padding: 0.8rem; display: flex; gap: 0.5rem;
+            border-top: 1px solid rgba(212,168,71,0.1);
+            background: rgba(12,12,20,0.5);
+        }
+        .chat-input {
+            flex: 1; padding: 0.65rem 1rem; border-radius: 30px;
+            border: 1px solid rgba(212,168,71,0.2); background: rgba(20,20,30,0.8);
+            color: var(--text); font-family: 'Tajawal', sans-serif; font-size: 0.88rem;
+            outline: none; transition: border-color 0.3s;
+        }
+        .chat-input::placeholder { color: var(--text-muted); }
+        .chat-input:focus { border-color: var(--gold); }
+        .chat-send {
+            width: 40px; height: 40px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-deep); cursor: pointer; display: flex;
+            align-items: center; justify-content: center; transition: transform 0.3s;
+        }
+        .chat-send:hover { transform: scale(1.08); }
+        .chat-send svg { width: 18px; height: 18px; transform: rotate(180deg); }
+
+        .chat-suggestions {
+            display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 1rem;
+        }
+        .chat-suggestion {
+            padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;
+            border: 1px solid rgba(212,168,71,0.2); background: rgba(212,168,71,0.05);
+            color: var(--gold); cursor: pointer; transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .chat-suggestion:hover { background: rgba(212,168,71,0.15); border-color: var(--gold); }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10001;
+            background: transparent;
+        }
+        .scroll-progress-bar {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            transition: width 0.1s linear;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 9990;
+            width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(212,168,71,0.3);
+            background: rgba(10,10,15,0.8); backdrop-filter: blur(10px);
+            color: var(--gold); cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: all 0.4s var(--transition-smooth);
+            opacity: 0; transform: translateY(20px); pointer-events: none;
+        }
+        .back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .back-to-top:hover { background: rgba(212,168,71,0.15); border-color: var(--gold); transform: translateY(-3px); }
+        .back-to-top svg { width: 22px; height: 22px; }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 10002; background: rgba(0,0,0,0.95);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .lightbox.open { opacity: 1; pointer-events: auto; }
+        .lightbox img {
+            max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 12px;
+            box-shadow: 0 0 60px rgba(212,168,71,0.2);
+        }
+        .lightbox-close {
+            position: absolute; top: 1.5rem; left: 1.5rem; width: 44px; height: 44px;
+            border-radius: 50%; border: 1px solid rgba(212,168,71,0.3); background: rgba(10,10,15,0.7);
+            color: var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s; backdrop-filter: blur(10px);
+        }
+        .lightbox-close:hover { background: rgba(212,168,71,0.2); }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            border: 1px solid rgba(212,168,71,0.3); background: rgba(10,10,15,0.7);
+            color: var(--gold); cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: all 0.3s; backdrop-filter: blur(10px);
+        }
+        .lightbox-nav:hover { background: rgba(212,168,71,0.2); }
+        .lightbox-prev { right: 1.5rem; }
+        .lightbox-next { left: 1.5rem; }
+
+        /* Timeline */
+        .timeline-section { padding: 6rem 2rem; position: relative; overflow: hidden; }
+        .timeline-track {
+            display: flex; gap: 0; max-width: 1300px; margin: 0 auto;
+            overflow-x: auto; scroll-snap-type: x mandatory; padding: 2rem 0;
+            scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent;
+        }
+        .timeline-track::-webkit-scrollbar { height: 4px; }
+        .timeline-track::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+        .timeline-item {
+            min-width: 220px; scroll-snap-align: start; text-align: center;
+            position: relative; padding: 0 1.5rem;
+        }
+        .timeline-item::after {
+            content: ''; position: absolute; top: 60px; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .timeline-dot {
+            width: 16px; height: 16px; border-radius: 50%; background: var(--gold);
+            margin: 52px auto 1rem; position: relative; z-index: 2;
+            box-shadow: 0 0 12px rgba(212,168,71,0.5);
+        }
+        .timeline-year { font-size: 1.1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.3rem; }
+        .timeline-label { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* Quiz */
+        .quiz-section { padding: 6rem 2rem; position: relative; }
+        .quiz-container { max-width: 700px; margin: 0 auto; }
+        .quiz-card {
+            background: var(--bg-card); border: 1px solid rgba(212,168,71,0.1);
+            border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden;
+        }
+        .quiz-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+        }
+        .quiz-progress { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+        .quiz-progress-dot {
+            flex: 1; height: 4px; border-radius: 2px; background: rgba(212,168,71,0.15);
+        }
+        .quiz-progress-dot.done { background: var(--gold); }
+        .quiz-progress-dot.current { background: var(--gold-light); box-shadow: 0 0 8px rgba(212,168,71,0.4); }
+        .quiz-q-num { font-size: 0.8rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .quiz-question { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--text); margin-bottom: 1.5rem; line-height: 1.7; }
+        .quiz-options { display: flex; flex-direction: column; gap: 0.8rem; }
+        .quiz-option {
+            padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid rgba(212,168,71,0.15);
+            background: rgba(20,20,30,0.6); color: var(--text); cursor: pointer;
+            font-family: 'Tajawal', sans-serif; font-size: 1rem; text-align: right;
+            transition: all 0.3s; display: flex; align-items: center; gap: 0.8rem;
+        }
+        .quiz-option:hover { border-color: var(--gold); background: rgba(212,168,71,0.08); }
+        .quiz-option.correct { border-color: #4ade80; background: rgba(74,222,128,0.1); color: #4ade80; }
+        .quiz-option.wrong { border-color: #f87171; background: rgba(248,113,113,0.1); color: #f87171; }
+        .quiz-option-letter {
+            width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(212,168,71,0.2);
+            display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+            font-weight: 700; color: var(--gold); flex-shrink: 0;
+        }
+        .quiz-result { text-align: center; padding: 2rem 0; }
+        .quiz-score { font-size: 4rem; font-weight: 900; color: var(--gold); font-family: 'Amiri', serif; }
+        .quiz-score-label { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem; }
+        .quiz-restart {
+            display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem;
+            padding: 0.8rem 2rem; border-radius: 50px; border: none;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-deep); font-weight: 700; font-size: 1rem; cursor: pointer;
+            font-family: 'Tajawal', sans-serif; transition: all 0.3s;
+        }
+        .quiz-restart:hover { transform: scale(1.05); }
+
+        /* Hieroglyph Translator */
+ .hieroglyph-section { padding: 6rem 2rem; position: relative; }
+        .hieroglyph-container { max-width: 700px; margin: 0 auto; text-align: center; }
+        .hieroglyph-input-wrap {
+            display: flex; gap: 0.8rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+        .hieroglyph-input {
+            flex: 1; padding: 1rem 1.5rem; border-radius: 16px;
+            border: 1px solid rgba(212,168,71,0.2); background: rgba(20,20,30,0.8);
+            color: var(--text); font-family: 'Tajawal', sans-serif; font-size: 1.1rem;
+            outline: none; transition: border-color 0.3s; text-align: center;
+        }
+        .hieroglyph-input:focus { border-color: var(--gold); }
+        .hieroglyph-output {
+            min-height: 120px; display: flex; align-items: center; justify-content: center;
+            gap: 0.5rem; flex-wrap: wrap; padding: 2rem; border-radius: 16px;
+            background: rgba(20,20,30,0.6); border: 1px solid rgba(212,168,71,0.1);
+        }
+        .hieroglyph-char {
+            font-size: 2.5rem; animation: hieroIn 0.4s var(--transition-smooth) forwards;
+            opacity: 0; filter: drop-shadow(0 0 8px rgba(212,168,71,0.3));
+        }
+        @keyframes hieroIn { from { opacity: 0; transform: translateY(15px) scale(0.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .hieroglyph-placeholder { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Map */
+        .map-section { padding: 6rem 2rem; position: relative; }
+        .map-container { max-width: 800px; margin: 0 auto; position: relative; }
+        .map-svg-wrap {
+            position: relative; border-radius: 20px; overflow: hidden;
+            background: #06060c; border: 1px solid rgba(212,168,71,0.12);
+            max-height: 80vh;
+        }
+        .map-svg-wrap svg {
+            width: 100%; height: auto; display: block;
+            max-height: 80vh; object-fit: contain;
+        }
+        .map-point {
+            cursor: pointer; transition: all 0.3s;
+        }
+        .map-point:hover .map-dot { r: 8; }
+        .map-dot {
+            fill: var(--gold); filter: drop-shadow(0 0 6px rgba(212,168,71,0.6));
+            transition: all 0.3s;
+        }
+        .map-label {
+            fill: var(--text); font-family: 'Tajawal', sans-serif; font-size: 11px;
+            pointer-events: none;
+        }
+        .map-tooltip {
+            position: fixed; padding: 0.9rem 1.3rem; border-radius: 14px;
+            background: rgba(8,8,14,0.96); border: 1px solid rgba(212,168,71,0.35);
+            backdrop-filter: blur(20px); pointer-events: none; opacity: 0;
+            transition: opacity 0.3s; z-index: 9999; max-width: 280px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 20px rgba(212,168,71,0.08);
+        }
+        .map-tooltip.visible { opacity: 1; }
+        .map-tooltip-title { color: var(--gold); font-weight: 700; font-size: 0.92rem; margin-bottom: 0.15rem; }
+        .map-tooltip-desc { color: var(--text-muted); font-size: 0.78rem; margin-top: 0.15rem; line-height: 1.6; }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed; bottom: 2rem; right: 5.5rem; z-index: 9990;
+            width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(212,168,71,0.3);
+            background: rgba(10,10,15,0.8); backdrop-filter: blur(10px);
+            color: var(--gold); cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: all 0.3s;
+        }
+        .sound-toggle:hover { background: rgba(212,168,71,0.15); border-color: var(--gold); }
+        .sound-toggle.muted { opacity: 0.4; }
+        .sound-toggle svg { width: 20px; height: 20px; }
+
+        /* Location Button */
+        .enter-3d-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.2rem;
+            padding: 0.7rem 1.6rem; border-radius: 50px; border: 1px solid rgba(212,168,71,0.35);
+            background: linear-gradient(135deg, rgba(160,124,46,0.15), rgba(212,168,71,0.08));
+            color: var(--gold); cursor: pointer; font-family: 'Tajawal', sans-serif;
+            font-size: 0.92rem; font-weight: 600; transition: all 0.4s var(--transition-smooth);
+            backdrop-filter: blur(8px); position: relative; overflow: hidden;
+        }
+        .enter-3d-btn::before {
+            content: ''; position: absolute; inset: 0; border-radius: 50px;
+            background: linear-gradient(135deg, transparent 40%, rgba(212,168,71,0.1));
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .enter-3d-btn:hover {
+            background: linear-gradient(135deg, rgba(160,124,46,0.3), rgba(212,168,71,0.18));
+            border-color: var(--gold); transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212,168,71,0.2);
+        }
+        .enter-3d-btn:hover::before { opacity: 1; }
+        .enter-3d-btn:active { transform: translateY(0); }
+        .enter-3d-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .monument-card, .monument-card:nth-child(even) { grid-template-columns: 1fr; gap: 2rem; }
+            .nav-links { display: none; }
+            .card-facts { gap: 1rem; }
+            .scene-arrow { display: none; }
+            .chat-window { width: calc(100vw - 2rem); left: 1rem; bottom: 5rem; }
+            .hieroglyph-input-wrap { flex-direction: column; }
+            .back-to-top { bottom: 5.5rem; right: 1.5rem; width: 42px; height: 42px; }
+            .sound-toggle { bottom: 5.5rem; right: 4.5rem; width: 42px; height: 42px; }
+            nav { padding: 0.7rem 1rem; }
+            .logo { font-size: 1.3rem; }
+            .logo-icon { width: 28px; height: 28px; }
+            .hero-content { padding: 0 1.2rem; }
+            .hero-subtitle { letter-spacing: 3px; font-size: 0.85rem; }
+            .section-header { margin-bottom: 2.5rem; }
+            .journey-section, .stats-section, .quote-section, .timeline-section, .quiz-section, .hieroglyph-section, .map-section { padding: 4rem 1rem; }
+            .card-text { padding: 0.5rem 0; }
+            .card-desc { font-size: 0.95rem; line-height: 1.8; }
+            .card-facts { gap: 1.2rem; }
+            .fact-value { font-size: 1.3rem; }
+            .fact-label { font-size: 0.72rem; }
+            .card-title { font-size: 1.6rem; }
+            .scene-title { font-size: 1.8rem; }
+            .scene-subtitle { font-size: 0.95rem; max-width: 300px; }
+            .scene-dot { width: 10px; height: 10px; }
+            .stat-card { padding: 1.8rem 1rem; }
+            .stat-value { font-size: 1.8rem; }
+            .stat-label { font-size: 0.82rem; }
+            .quote-text { font-size: 1.2rem; }
+            .timeline-item { min-width: 180px; }
+            .timeline-year { font-size: 0.95rem; }
+            .timeline-label { font-size: 0.75rem; }
+            .quiz-card { padding: 1.5rem; }
+            .quiz-question { font-size: 1.1rem; }
+            .hieroglyph-input { padding: 0.8rem 1rem; font-size: 1rem; }
+            .hieroglyph-char { font-size: 2rem; }
+            .hieroglyph-output { padding: 1.5rem; min-height: 100px; }
+            .enter-3d-btn { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+            .enter-3d-btn svg { width: 16px; height: 16px; }
+            .chat-toggle { width: 50px; height: 50px; bottom: 1.5rem; left: 1.5rem; }
+            .chat-toggle svg { width: 24px; height: 24px; }
+            .chat-toggle-badge { width: 15px; height: 15px; font-size: 8px; top: -3px; right: -3px; }
+            .chat-window { max-height: 450px; }
+            .chat-messages { max-height: 280px; }
+            .chat-input { font-size: 0.82rem; padding: 0.55rem 0.8rem; }
+            .map-container { max-width: 100%; }
+            .scroll-indicator { bottom: 1.5rem; }
+            .connection-line { height: 80px; margin: -2rem auto; }
+            .monument-card { margin-bottom: 5rem; }
+            .footer-text { font-size: 0.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2rem; }
+            .hero-desc { font-size: 1rem; }
+            .hero-cta { padding: 0.75rem 1.8rem; font-size: 0.95rem; }
+            .section-title { font-size: 1.5rem; }
+            .section-tag { font-size: 0.72rem; letter-spacing: 2px; padding: 0.3rem 0.9rem; }
+            .card-title { font-size: 1.4rem; }
+            .card-era { font-size: 0.78rem; }
+            .card-desc { font-size: 0.9rem; }
+            .fact-value { font-size: 1.15rem; }
+            .card-explore { font-size: 0.9rem; }
+            .enter-3d-btn { padding: 0.55rem 1rem; font-size: 0.8rem; }
+            .scene-title { font-size: 1.5rem; }
+            .scene-subtitle { font-size: 0.85rem; max-width: 260px; }
+            .stat-icon { font-size: 1.6rem; }
+            .stat-value { font-size: 1.5rem; }
+            .stat-card { padding: 1.4rem 0.8rem; }
+            .quote-text { font-size: 1.05rem; }
+            .quote-mark { font-size: 3rem; }
+            .timeline-item { min-width: 160px; padding: 0 1rem; }
+            .timeline-year { font-size: 0.88rem; }
+            .timeline-label { font-size: 0.7rem; }
+            .quiz-question { font-size: 1rem; }
+            .quiz-option { padding: 0.8rem 1rem; font-size: 0.92rem; }
+            .quiz-option-letter { width: 28px; height: 28px; font-size: 0.78rem; }
+            .hieroglyph-input { font-size: 0.92rem; padding: 0.7rem 0.8rem; }
+            .hieroglyph-char { font-size: 1.7rem; }
+            .chat-window { width: calc(100vw - 1.5rem); left: 0.75rem; bottom: 4.5rem; max-height: 400px; border-radius: 16px; }
+            .chat-header { padding: 0.8rem 1rem; }
+            .chat-avatar { width: 32px; height: 32px; font-size: 1rem; }
+            .chat-header-info h4 { font-size: 0.88rem; }
+            .chat-messages { max-height: 240px; padding: 0.8rem; }
+            .chat-msg { font-size: 0.82rem; padding: 0.6rem 0.8rem; }
+            .chat-input { font-size: 0.78rem; }
+            .chat-suggestion { font-size: 0.7rem; padding: 0.25rem 0.6rem; }
+            .sound-toggle { bottom: 4.5rem; right: 3.5rem; width: 38px; height: 38px; }
+            .back-to-top { bottom: 4.5rem; right: 1rem; width: 38px; height: 38px; }
+            .cursor-glow { display: none; }
+            .monument-card { margin-bottom: 3.5rem; }
+            .connection-line { height: 60px; margin: -1.5rem auto; }
+            .journey-section, .stats-section, .quote-section, .timeline-section, .quiz-section, .hieroglyph-section, .map-section { padding: 3rem 0.8rem; }
+            .map-tooltip { padding: 0.6rem 0.9rem; }
+            .map-tooltip-title { font-size: 0.82rem; }
+            .map-tooltip-desc { font-size: 0.7rem; }
+            .loader-text { font-size: 1rem; }
+            .loader-eye { width: 60px; height: 60px; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .monument-card { gap: 2.5rem; }
+            .card-title { font-size: 2rem; }
+            .card-desc { font-size: 1rem; }
+            .scene-title { font-size: 2.5rem; }
+            .scene-subtitle { max-width: 400px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .chat-window { width: 340px; }
+        }
+
+        @media (min-width: 1400px) {
+            .monuments-track { max-width: 1400px; }
+            .stats-grid { max-width: 1200px; }
+            .hero-content { max-width: 1000px; }
+            .scene-subtitle { max-width: 600px; font-size: 1.2rem; }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-glow { display: none; }
+            .card-visual:hover .card-img { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loader-eye">
+        <svg viewBox="0 0 100 60" fill="none">
+            <path d="M50 5 C25 5 5 30 5 30 S25 55 50 55 S95 30 95 30 S75 5 50 5Z" stroke="#D4A847" stroke-width="2" fill="none"/>
+            <circle cx="50" cy="30" r="12" stroke="#D4A847" stroke-width="2" fill="none"/>
+            <circle cx="50" cy="30" r="5" fill="#D4A847">
+                <animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/>
+            </circle>
+        </svg>
+    </div>
+    <div class="loader-text">جارٍ فتح أبواب التاريخ...</div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Stars -->
+<div class="stars-container" id="starsContainer"></div>
+
+<!-- Nav -->
+<nav id="mainNav">
+    <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40">
+            <polygon points="20,4 36,36 4,36" fill="none" stroke="#D4A847" stroke-width="2"/>
+            <circle cx="20" cy="24" r="5" fill="none" stroke="#D4A847" stroke-width="1.5"/>
+        </svg>
+        تراث مصر
+    </a>
+    <ul class="nav-links">
+        <li><a href="#hero" class="active">الرئيسية</a></li>
+        <li><a href="#journey">الرحلة</a></li>
+        <li><a href="#quiz">كويز</a></li>
+        <li><a href="#hieroglyph">هيروغليفية</a></li>
+        <li><a href="#map">خريطة</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-bg"><canvas id="heroCanvas"></canvas></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-subtitle">رحلة عبر خمسة آلاف عام</div>
+        <h1 class="hero-title">حيث يروي الحجرُ ما نسيه الزمن</h1>
+        <p class="hero-desc">انطلق في رحلة استثنائية عبر حضارة شكّلت وجدان البشرية، من أبو الهول إلى وادي الملوك، ومن الأهرامات إلى معابد النوبة</p>
+        <a href="#journey" class="hero-cta">
+            ابدأ الرحلة
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+    </div>
+    <div class="scroll-indicator">
+        <span>استكشف</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- Journey -->
+<section class="journey-section" id="journey">
+    <div class="section-header">
+        <div class="section-tag">الرحلة عبر الزمن</div>
+        <h2 class="section-title">من أعاجيب الدنيا إلى قلب الحضارة</h2>
+    </div>
+    <div class="monuments-track">
+
+        <!-- Pyramids -->
+        <div class="monument-card" data-monument="pyramids">
+            <div class="card-visual">
+                <div class="card-visual-inner">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=800&q=80" alt="أهرامات الجيزة">
+                </div>
+                <div class="glow" style="top:20%;right:10%"></div>
+            </div>
+            <div class="card-text">
+                <div class="card-era">≈ ٢٥٨٠ ق.م · الأسرة الرابعة</div>
+                <h3 class="card-title">أهرامات الجيزة</h3>
+                <p class="card-desc">أعجوبة الدنيا الوحيدة الباقية حتى اليوم. أُقيمت على مدى أكثر من عشرين عامًا لتكون شاهدةً على عبقرية المهندس المصري القديم. الهرم الأكبر وحده استُخدم في بنائه أكثر من ٢.٣ مليون كتلة حجرية.</p>
+                <div class="card-facts">
+                    <div class="fact"><div class="fact-value">١٤٦م</div><div class="fact-label">الارتفاع الأصلي</div></div>
+                    <div class="fact"><div class="fact-value">٢.٣M</div><div class="fact-label">كتلة حجرية</div></div>
+                    <div class="fact"><div class="fact-value">٢٠ عامًا</div><div class="fact-label">مدة البناء</div></div>
+                </div>
+                <a href="#showcase" class="card-explore">استكشف المعلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                <button class="enter-3d-btn" onclick="openVtour('pyramids')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+
+        <!-- Connection -->
+        <div class="connection-line">
+            <svg>
+                <defs>
+                    <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#D4A847" stop-opacity="0"/>
+                        <stop offset="50%" stop-color="#D4A847" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#D4A847" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path class="connection-path" d="M0,60 Q200,20 400,60 Q600,100 800,60 Q1000,20 1200,60"/>
+                <circle class="connection-dot" cx="400" cy="60" r="4"/>
+                <circle class="connection-dot" cx="800" cy="60" r="4"/>
+            </svg>
+        </div>
+
+        <!-- Sphinx -->
+        <div class="monument-card" data-monument="sphinx">
+            <div class="card-visual">
+                <div class="card-visual-inner">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=800&q=80" alt="أبو الهول">
+                </div>
+                <div class="glow" style="bottom:30%;left:15%"></div>
+            </div>
+            <div class="card-text">
+                <div class="card-era">≈ ٢٥٠٠ ق.م · الأسرة الرابعة</div>
+                <h3 class="card-title">أبو الهول</h3>
+                <p class="card-desc">حارس الأهرامات الأبدي، يجسد حكمة الإنسان وقوة الأسد في كيان واحد. نُحت من صخرة واحدة طولها ٧٣ مترًا، وظلّ شامخًا يقف أمام رمال الزمن لأكثر من أربعة آلاف عام.</p>
+                <div class="card-facts">
+                    <div class="fact"><div class="fact-value">٧٣م</div><div class="fact-label">الطول</div></div>
+                    <div class="fact"><div class="fact-value">٢٠م</div><div class="fact-label">ارتفاع الرأس</div></div>
+                    <div class="fact"><div class="fact-value">١</div><div class="fact-label">صخرة منحوتة</div></div>
+                </div>
+                <a href="#showcase" class="card-explore">استكشف المعلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                <button class="enter-3d-btn" onclick="openVtour('sphinx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+
+        <!-- Connection -->
+        <div class="connection-line">
+            <svg>
+                <path class="connection-path" d="M0,60 Q200,100 400,60 Q600,20 800,60 Q1000,100 1200,60"/>
+                <circle class="connection-dot" cx="600" cy="60" r="4"/>
+            </svg>
+        </div>
+
+        <!-- Karnak -->
+        <div class="monument-card" data-monument="karnak">
+            <div class="card-visual">
+                <div class="card-visual-inner">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1584719763904-2799b453ba8d?w=800&q=80" alt="معبد الكرنك">
+                </div>
+                <div class="glow" style="top:10%;left:40%"></div>
+            </div>
+            <div class="card-text">
+                <div class="card-era">≈ ٢٠٥٠ ق.م · الدولة الوسطى والحديثة</div>
+                <h3 class="card-title">معبد الكرنك</h3>
+                <p class="card-desc">أكبر مجمع معابدي في العالم القديم، بُني على مدى ألفي عام. صالة الأعمدة الكبرى وحدها تضم ١٣٤ عمودًا ضخمًا، بعضها يرتفع لـ ٢٣ مترًا، مما يجعله تحفة هندسية لا مثيل لها.</p>
+                <div class="card-facts">
+                    <div class="fact"><div class="fact-value">١٣٤</div><div class="fact-label">عمود في الصالة الكبرى</div></div>
+                    <div class="fact"><div class="fact-value">٢٠٠ فدان</div><div class="fact-label">مساحة المجمع</div></div>
+                    <div class="fact"><div class="fact-value">٢٠٠٠ عام</div><div class="fact-label">فترة البناء</div></div>
+                </div>
+                <a href="#showcase" class="card-explore">استكشف المعلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                <button class="enter-3d-btn" onclick="openVtour('karnak')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+
+        <!-- Connection -->
+        <div class="connection-line">
+            <svg>
+                <path class="connection-path" d="M0,60 Q200,20 400,60 Q600,100 800,60 Q1000,20 1200,60"/>
+                <circle class="connection-dot" cx="200" cy="60" r="4"/>
+            </svg>
+        </div>
+
+        <!-- Valley of Kings -->
+        <div class="monument-card" data-monument="valley">
+            <div class="card-visual">
+                <div class="card-visual-inner">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1695178234643-9656316a0e66?w=800&q=80" alt="وادي الملوك">
+                </div>
+                <div class="glow" style="bottom:20%;right:20%"></div>
+            </div>
+            <div class="card-text">
+                <div class="card-era">≈ ١٥٣٩ ق.م · الدولة الحديثة</div>
+                <h3 class="card-title">وادي الملوك</h3>
+                <p class="card-desc">مقبرة الفراعنة المهيبة، حيث رقدت مومياوات أعظم ملوك مصر في أعماق الجبال. اكتُشفت مقبرة توت عنخ آمون عام ١٩٢٢ لتكشف عن كنوز لا تُقدَّر بثمن ظلت مخبأة لأكثر من ثلاثة آلاف عام.</p>
+                <div class="card-facts">
+                    <div class="fact"><div class="fact-value">٦٣</div><div class="fact-label">مقبرة مكتشفة</div></div>
+                    <div class="fact"><div class="fact-value">٣٢٠٠ عام</div><div class="fact-label">عمر المقبرة</div></div>
+                    <div class="fact"><div class="fact-value">١٩٢٢</div><div class="fact-label">سنة اكتشاف توت</div></div>
+                </div>
+                <a href="#showcase" class="card-explore">استكشف المعلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                <button class="enter-3d-btn" onclick="openVtour('valley')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dynamic Showcase -->
+<section class="transition-showcase" id="showcase">
+    <div class="scene-container">
+        <div class="scene active" data-scene="0">
+            <div class="scene-bg-art">
+                <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=1600&q=80" alt="أهرامات الجيزة">
+            </div>
+            <div class="scene-content">
+                <div class="scene-title">أهرامات الجيزة</div>
+                <div class="scene-subtitle">حيث يلتقي السماء بالأرض في هندسة لا يعرف الزمن طريقًا إليها</div>
+                <button class="enter-3d-btn" onclick="openVtour('pyramids')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+        <div class="scene" data-scene="1">
+            <div class="scene-bg-art">
+                <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=1600&q=80" alt="أبو الهول">
+            </div>
+            <div class="scene-content">
+                <div class="scene-title">أبو الهول</div>
+                <div class="scene-subtitle">حكمة الإنسان وقوة الأسد — حارسٌ أبدي يقف شامخًا في وجه الزمن</div>
+                <button class="enter-3d-btn" onclick="openVtour('sphinx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+        <div class="scene" data-scene="2">
+            <div class="scene-bg-art">
+                <img src="https://images.pexels.com/photos/15131475/pexels-photo-15131475.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="معبد فيلة">
+            </div>
+            <div class="scene-content">
+                <div class="scene-title">معبد فيلة</div>
+                <div class="scene-subtitle">لؤلؤة النيل — حيث تعانق المياه حجارة المعبد في سيمفونية أبدية</div>
+                <button class="enter-3d-btn" onclick="openVtour('philae')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+        <div class="scene" data-scene="3">
+            <div class="scene-bg-art">
+                <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=1600&q=80" alt="أبو سمبل">
+            </div>
+            <div class="scene-content">
+                <div class="scene-title">أبو سمبل</div>
+                <div class="scene-subtitle">إعجاز رمسيس الثاني — محفور في قلب الجبل ليبقى خالدًا للأبد</div>
+                <button class="enter-3d-btn" onclick="openVtour('abuSimbel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> التوجه إلى الموقع</button>
+            </div>
+        </div>
+        <div class="scene-arrow prev" onclick="changeScene(-1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+        <div class="scene-arrow next" onclick="changeScene(1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </div>
+        <div class="scene-nav">
+            <div class="scene-dot active" data-dot="0" onclick="goToScene(0)"></div>
+            <div class="scene-dot" data-dot="1" onclick="goToScene(1)"></div>
+            <div class="scene-dot" data-dot="2" onclick="goToScene(2)"></div>
+            <div class="scene-dot" data-dot="3" onclick="goToScene(3)"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section" id="stats">
+    <div class="section-header">
+        <div class="section-tag">أرقام تخطف الأنفاس</div>
+        <h2 class="section-title">حضارة بالأرقام</h2>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🏛️</div>
+            <div class="stat-value" data-target="5000">٠</div>
+            <div class="stat-label">عام من الحضارة المتصلة</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏺</div>
+            <div class="stat-value" data-target="118">٠</div>
+            <div class="stat-label">هرمًا مكتشفًا</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📜</div>
+            <div class="stat-value" data-target="700">٠</div>
+            <div class="stat-label">رمز هيروغليفي</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">👑</div>
+            <div class="stat-value" data-target="170">٠</div>
+            <div class="stat-label">فرعونًا حكموا مصر</div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote -->
+<section class="quote-section">
+    <div class="quote-mark">❝</div>
+    <p class="quote-text">مصر ليست وطنًا نعيش فيه، بل هي وطن يعيش فينا</p>
+    <div class="quote-author">— البابا شنودة الثالث</div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section" id="timeline">
+    <div class="section-header">
+        <div class="section-tag">خط الزمن</div>
+        <h2 class="section-title">رحلة عبر آلاف السنين</h2>
+    </div>
+    <div class="timeline-track" id="timelineTrack">
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">٣١٠٠ ق.م</div><div class="timeline-label">توحيد مصر العليا والسفلى على يد نارمر</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">٢٦٨٦ ق.م</div><div class="timeline-label">بناء هرم زوسر المدرج — أقدم بناء حجري</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">٢٥٨٠ ق.م</div><div class="timeline-label">بناء الهرم الأكبر في عهد خوفو</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">٢٥٠٠ ق.م</div><div class="timeline-label">نحت أبو الهول أمام أهرامات الجيزة</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">٢٠٥٠ ق.م</div><div class="timeline-label">بداية بناء معبد الكرنك</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">١٥٥٠ ق.م</div><div class="timeline-label">بداية الدولة الحديثة — العصر الذهبي</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">١٢٧٩ ق.م</div><div class="timeline-label">حكم رمسيس الثاني وبناء أبو سمبل</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">١٣٣٢ ق.م</div><div class="timeline-label">ولادة توت عنخ آمون</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">٥١ ق.م</div><div class="timeline-label">حكم كليوباترا السابعة — آخر الفراعنة</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">١٧٩٩ م</div><div class="timeline-label">اكتشاف حجر رشيد</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">١٨٢٢ م</div><div class="timeline-label">شامبليون يفك رموز الهيروغليفية</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">١٩٢٢ م</div><div class="timeline-label">اكتشاف مقبرة توت عنخ آمون</div></div>
+    </div>
+</section>
+
+<!-- Quiz -->
+<section class="quiz-section" id="quiz">
+    <div class="section-header">
+        <div class="section-tag">اختبر معلوماتك</div>
+        <h2 class="section-title">كويز التاريخ المصري</h2>
+    </div>
+    <div class="quiz-container">
+        <div class="quiz-card" id="quizCard"></div>
+    </div>
+</section>
+
+<!-- Hieroglyph Translator -->
+<section class="hieroglyph-section" id="hieroglyph">
+    <div class="section-header">
+        <div class="section-tag">اكتب بالهيروغليفية</div>
+        <h2 class="section-title">ترجم اسمك لرموز الفراعنة</h2>
+    </div>
+    <div class="hieroglyph-container">
+        <div class="hieroglyph-input-wrap">
+            <input class="hieroglyph-input" id="hieroInput" placeholder="اكتب اسمك هنا..." oninput="translateHiero()" maxlength="20">
+        </div>
+        <div class="hieroglyph-output" id="hieroOutput">
+            <span class="hieroglyph-placeholder">𓂀 اكتب شيئًا لتراه بالهيروغليفية 𓁹</span>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Map -->
+<section class="map-section" id="map">
+    <div class="section-header">
+        <div class="section-tag">خريطة الآثار</div>
+        <h2 class="section-title">اكتشف مواقع المعالم</h2>
+    </div>
+    <div class="map-container">
+        <div class="map-svg-wrap">
+            <svg viewBox="0 0 500 950" id="mapSvg" style="width:100%;display:block;">
+                <defs>
+                    <linearGradient id="nileGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4a90d9" stop-opacity="0.1"/>
+                        <stop offset="50%" stop-color="#4a90d9" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#4a90d9" stop-opacity="0.15"/>
+                    </linearGradient>
+                    <filter id="glow2"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    <filter id="dotGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    <radialGradient id="landGrad" cx="50%" cy="35%"><stop offset="0%" stop-color="#1a1a2e"/><stop offset="100%" stop-color="#0d0d18"/></radialGradient>
+                    <radialGradient id="landGrad2" cx="45%" cy="35%"><stop offset="0%" stop-color="#1c1c30"/><stop offset="100%" stop-color="#0e0e1a"/></radialGradient>
+                    <linearGradient id="borderGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#D4A847" stop-opacity="0.4"/>
+                        <stop offset="50%" stop-color="#D4A847" stop-opacity="0.2"/>
+                        <stop offset="100%" stop-color="#D4A847" stop-opacity="0.1"/>
+                    </linearGradient>
+                    <linearGradient id="nileStroke" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4a90d9" stop-opacity="0.6"/>
+                        <stop offset="50%" stop-color="#4a90d9" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#4a90d9" stop-opacity="0.2"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Background -->
+                <rect width="500" height="950" fill="#06060c" rx="20"/>
+
+                <!-- Grid pattern -->
+                <g opacity="0.03">
+                    <line x1="100" y1="0" x2="100" y2="950" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="200" y1="0" x2="200" y2="950" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="300" y1="0" x2="300" y2="950" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="400" y1="0" x2="400" y2="950" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="100" x2="500" y2="100" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="200" x2="500" y2="200" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="300" x2="500" y2="300" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="400" x2="500" y2="400" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="500" x2="500" y2="500" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="600" x2="500" y2="600" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="700" x2="500" y2="700" stroke="#D4A847" stroke-width="0.5"/>
+                    <line x1="0" y1="800" x2="500" y2="800" stroke="#D4A847" stroke-width="0.5"/>
+                </g>
+
+                <!-- Mediterranean Sea -->
+                <path d="M0,0 L500,0 L500,95 Q480,115 460,108 Q440,100 420,110 Q390,122 370,118 Q340,110 320,115 Q290,124 270,112 Q250,102 230,110 Q200,124 180,115 Q160,108 140,113 Q110,124 90,112 Q70,102 50,110 Q30,118 0,108 Z" fill="#0a1525" opacity="0.7"/>
+                <text x="250" y="50" text-anchor="middle" fill="#4a90d9" font-size="12" opacity="0.3" font-family="Tajawal">البحر المتوسط</text>
+
+                <!-- Egypt land mass -->
+                <path d="
+                    M150,95 L170,95 Q190,93 210,98 Q230,105 250,100 Q270,95 290,100
+                    Q310,108 320,115 Q325,120 328,130
+                    L332,160 L336,200 L338,230 Q340,250 342,280
+                    L344,320 L346,360 L348,400
+                    L350,440 L352,480 L354,520
+                    L356,560 L358,600 L360,640
+                    L362,680 L364,720 L366,760
+                    L368,800 L370,840 L372,880 L374,900
+                    L130,900
+                    L132,880 L133,840 L134,800
+                    L135,760 L136,720 L137,680
+                    L138,640 L139,600 L140,560
+                    L141,520 L142,480 L143,440
+                    L144,400 L145,360 L146,320
+                    L147,280 L148,240 L149,200
+                    L150,160 L150,130 Q150,110 150,95 Z
+                " fill="url(#landGrad)" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+                <!-- Sinai Peninsula -->
+                <path d="
+                    M332,160 L340,155 Q355,150 370,155
+                    L400,165 Q420,170 430,180
+                    L440,200 Q445,220 440,240
+                    L430,260 Q420,275 410,280
+                    L395,285 Q380,280 370,275
+                    L350,260 Q340,245 338,230
+                " fill="url(#landGrad2)" stroke="rgba(212,168,71,0.15)" stroke-width="1"/>
+                <text x="395" y="230" text-anchor="middle" fill="#8A8278" font-size="10" opacity="0.4">سيناء</text>
+
+                <!-- Nile Delta -->
+                <path d="
+                    M210,95 Q220,110 225,130
+                    Q230,150 228,170
+                    Q225,185 220,195
+                    L210,200
+                    Q200,195 195,180
+                    Q190,160 192,140
+                    Q195,120 200,105
+                    Q205,97 210,95 Z
+                " fill="#141425" opacity="0.6"/>
+
+                <!-- Nile River glow -->
+                <path d="M220,130 Q222,160 224,200 Q226,240 228,280 Q230,320 232,360 Q234,400 236,440 Q238,480 240,520 Q242,560 244,600 Q246,640 248,680 Q250,720 252,760 Q254,800 256,840 Q258,870 260,900" fill="none" stroke="rgba(74,144,217,0.06)" stroke-width="32" stroke-linecap="round"/>
+                <!-- Nile River medium -->
+                <path d="M220,130 Q222,160 224,200 Q226,240 228,280 Q230,320 232,360 Q234,400 236,440 Q238,480 240,520 Q242,560 244,600 Q246,640 248,680 Q250,720 252,760 Q254,800 256,840 Q258,870 260,900" fill="none" stroke="rgba(74,144,217,0.2)" stroke-width="10" stroke-linecap="round"/>
+                <!-- Nile River core -->
+                <path d="M220,130 Q222,160 224,200 Q226,240 228,280 Q230,320 232,360 Q234,400 236,440 Q238,480 240,520 Q242,560 244,600 Q246,640 248,680 Q250,720 252,760 Q254,800 256,840 Q258,870 260,900" fill="none" stroke="url(#nileStroke)" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Nile Delta branches -->
+                <path d="M220,130 Q210,115 200,105 Q190,100 180,98" fill="none" stroke="rgba(74,144,217,0.25)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M220,130 Q235,118 250,108 Q265,102 280,100" fill="none" stroke="rgba(74,144,217,0.25)" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Red Sea hint -->
+                <path d="M440,200 Q448,230 448,260 Q448,290 443,320 Q438,350 433,380 Q428,410 425,440 Q422,470 420,500 Q418,530 416,560" fill="none" stroke="rgba(140,50,50,0.08)" stroke-width="25" stroke-linecap="round"/>
+
+                <!-- Lake Nasser -->
+                <ellipse cx="250" cy="730" rx="30" ry="70" fill="rgba(74,144,217,0.06)" stroke="rgba(74,144,217,0.12)" stroke-width="1"/>
+                <text x="250" y="735" text-anchor="middle" fill="#4a90d9" font-size="8" opacity="0.3">بحيرة ناصر</text>
+
+                <!-- ============ ROUTE LINE ============ -->
+                <path d="M222,195 Q226,230 233,310 Q236,370 238,415 Q241,470 248,555 Q252,660 255,740" fill="none" stroke="#D4A847" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.15"/>
+
+                <!-- ============ ARCHAEOLOGICAL SITES ============ -->
+
+                <!-- Alexandria -->
+                <g class="map-point" data-name="الإسكندرية" data-desc="مدينة البحر المتوسط — مكتبة الإسكندرية وعمود السواري" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="178" cy="100" r="14" fill="none" stroke="#D4A847" stroke-width="0.6" opacity="0.25"/>
+                    <circle class="map-dot" cx="178" cy="100" r="5.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="194" y="98" text-anchor="start" font-size="11.5">الإسكندرية</text>
+                </g>
+
+                <!-- Giza (Pyramids + Sphinx) -->
+                <g class="map-point" data-name="الجيزة 🏛️" data-desc="أهرامات الجيزة وأبو الهول — أعجوبة الدنيا الوحيدة الباقية" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="222" cy="195" r="18" fill="none" stroke="#D4A847" stroke-width="0.8" opacity="0.2">
+                        <animate attributeName="r" values="18;22;18" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.2;0.05;0.2" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="222" cy="195" r="12" fill="none" stroke="#D4A847" stroke-width="0.6" opacity="0.3"/>
+                    <circle class="map-dot" cx="222" cy="195" r="6.5" filter="url(#glow2)"/>
+                    <text class="map-label" x="242" y="192" text-anchor="start" font-size="13" fill="#D4A847" font-weight="700">الجيزة</text>
+                    <text x="242" y="207" text-anchor="start" font-size="8.5" fill="#8A8278">الأهرامات • أبو الهول</text>
+                </g>
+
+                <!-- Saqqara -->
+                <g class="map-point" data-name="سقارة" data-desc="هرم زوسر المدرج — أقدم بناء حجري ضخم في التاريخ" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="226" cy="232" r="10" fill="none" stroke="#D4A847" stroke-width="0.5" opacity="0.2"/>
+                    <circle class="map-dot" cx="226" cy="232" r="4.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="242" y="230" text-anchor="start" font-size="11">سقارة</text>
+                    <text x="242" y="244" text-anchor="start" font-size="8" fill="#8A8278">هرم زوسر</text>
+                </g>
+
+                <!-- Fayoum -->
+                <g class="map-point" data-name="الفيوم" data-desc="واحة الفيوم — أقدم مدينة في مصر" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle class="map-dot" cx="198" cy="268" r="3.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="182" y="266" text-anchor="end" font-size="10.5">الفيوم</text>
+                </g>
+
+                <!-- Dendera -->
+                <g class="map-point" data-name="دندرة" data-desc="معبد حتحور — أجمل سقف فلكي في مصر" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle class="map-dot" cx="233" cy="312" r="3.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="247" y="310" text-anchor="start" font-size="10.5">دندرة</text>
+                </g>
+
+                <!-- Amarna -->
+                <g class="map-point" data-name="تل العمارنة" data-desc="عاصمة أخناتون — مهد الديانة التوحيدية" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle class="map-dot" cx="233" cy="338" r="3.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="247" y="336" text-anchor="start" font-size="10.5">تل العمارنة</text>
+                </g>
+
+                <!-- Abydos -->
+                <g class="map-point" data-name="أبيدوس" data-desc="معبد سيتي الأول — أحد أقدس المواقع في مصر القديمة" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle class="map-dot" cx="235" cy="378" r="3.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="249" y="376" text-anchor="start" font-size="10.5">أبيدوس</text>
+                </g>
+
+                <!-- Luxor / Karnak / Valley of Kings -->
+                <g class="map-point" data-name="الأقصر 🏛️" data-desc="معبد الكرنك • وادي الملوك • معبد الأقصر • معبد حتشبسوت" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="238" cy="415" r="18" fill="none" stroke="#D4A847" stroke-width="0.8" opacity="0.2">
+                        <animate attributeName="r" values="18;22;18" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.2;0.05;0.2" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="238" cy="415" r="12" fill="none" stroke="#D4A847" stroke-width="0.6" opacity="0.3"/>
+                    <circle class="map-dot" cx="238" cy="415" r="6.5" filter="url(#glow2)"/>
+                    <text class="map-label" x="258" y="412" text-anchor="start" font-size="13" fill="#D4A847" font-weight="700">الأقصر</text>
+                    <text x="258" y="427" text-anchor="start" font-size="8.5" fill="#8A8278">الكرنك • وادي الملوك</text>
+                </g>
+
+                <!-- Edfu -->
+                <g class="map-point" data-name="إدفو" data-desc="معبد حورس — أفضل معبد محفوظ في مصر" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="241" cy="472" r="10" fill="none" stroke="#D4A847" stroke-width="0.5" opacity="0.2"/>
+                    <circle class="map-dot" cx="241" cy="472" r="4.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="257" y="470" text-anchor="start" font-size="11">إدفو</text>
+                </g>
+
+                <!-- Kom Ombo -->
+                <g class="map-point" data-name="كوم أمبو" data-desc="معبد مزدوج لسوبك وحورس" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle class="map-dot" cx="244" cy="512" r="3.5" filter="url(#dotGlow)"/>
+                    <text class="map-label" x="258" y="510" text-anchor="start" font-size="10.5">كوم أمبو</text>
+                </g>
+
+                <!-- Aswan / Philae -->
+                <g class="map-point" data-name="أسوان 🌊" data-desc="معبد فيلة • السد العالي • جزيرة النباتات" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="248" cy="555" r="16" fill="none" stroke="#D4A847" stroke-width="0.7" opacity="0.2">
+                        <animate attributeName="r" values="16;20;16" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.2;0.05;0.2" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="248" cy="555" r="11" fill="none" stroke="#D4A847" stroke-width="0.5" opacity="0.3"/>
+                    <circle class="map-dot" cx="248" cy="555" r="5.5" filter="url(#glow2)"/>
+                    <text class="map-label" x="266" y="553" text-anchor="start" font-size="12" fill="#D4A847" font-weight="700">أسوان</text>
+                    <text x="266" y="567" text-anchor="start" font-size="8.5" fill="#8A8278">معبد فيلة</text>
+                </g>
+
+                <!-- Abu Simbel -->
+                <g class="map-point" data-name="أبو سمبل 🏔️" data-desc="معبد رمسيس الثاني — محفور في قلب الجبل" onmouseenter="showMapTip(event,this)" onmouseleave="hideMapTip()">
+                    <circle cx="255" cy="740" r="16" fill="none" stroke="#D4A847" stroke-width="0.7" opacity="0.2">
+                        <animate attributeName="r" values="16;20;16" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.2;0.05;0.2" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="255" cy="740" r="11" fill="none" stroke="#D4A847" stroke-width="0.5" opacity="0.3"/>
+                    <circle class="map-dot" cx="255" cy="740" r="5.5" filter="url(#glow2)"/>
+                    <text class="map-label" x="273" y="738" text-anchor="start" font-size="12" fill="#D4A847" font-weight="700">أبو سمبل</text>
+                </g>
+
+                <!-- Compass -->
+                <g transform="translate(60,870)" opacity="0.35">
+                    <circle cx="0" cy="0" r="22" fill="none" stroke="#D4A847" stroke-width="0.8"/>
+                    <circle cx="0" cy="0" r="3" fill="none" stroke="#D4A847" stroke-width="0.5"/>
+                    <text x="0" y="-28" text-anchor="middle" fill="#D4A847" font-size="11" font-weight="700">N</text>
+                    <line x1="0" y1="-20" x2="0" y2="-8" stroke="#D4A847" stroke-width="1.5"/>
+                    <polygon points="0,-24 -3,-17 3,-17" fill="#D4A847"/>
+                    <line x1="0" y1="8" x2="0" y2="20" stroke="rgba(212,168,71,0.3)" stroke-width="0.8"/>
+                </g>
+
+                <!-- Scale -->
+                <g transform="translate(350,900)" opacity="0.25">
+                    <line x1="0" y1="0" x2="80" y2="0" stroke="#D4A847" stroke-width="1"/>
+                    <line x1="0" y1="-4" x2="0" y2="4" stroke="#D4A847" stroke-width="1"/>
+                    <line x1="80" y1="-4" x2="80" y2="4" stroke="#D4A847" stroke-width="1"/>
+                    <text x="40" y="16" text-anchor="middle" fill="#D4A847" font-size="9">≈ ٢٠٠ كم</text>
+                </g>
+
+                <!-- Legend -->
+                <g transform="translate(30,820)" opacity="0.6">
+                    <text x="0" y="0" fill="#8A8278" font-size="10" font-weight="500">دليل الخريطة</text>
+                    <circle cx="8" cy="18" r="5" fill="#D4A847" opacity="0.8"/>
+                    <circle cx="8" cy="18" r="9" fill="none" stroke="#D4A847" stroke-width="0.5" opacity="0.3"/>
+                    <text x="22" y="22" fill="#8A8278" font-size="9">معلم رئيسي</text>
+                    <circle cx="8" cy="38" r="3.5" fill="#D4A847" opacity="0.6"/>
+                    <text x="22" y="42" fill="#8A8278" font-size="9">معلم ثانوي</text>
+                    <line x1="0" y1="56" x2="18" y2="56" stroke="rgba(74,144,217,0.5)" stroke-width="3" stroke-linecap="round"/>
+                    <text x="24" y="60" fill="#8A8278" font-size="9">نهر النيل</text>
+                </g>
+            </svg>
+        </div>
+        <div class="map-tooltip" id="mapTooltip">
+            <div class="map-tooltip-title" id="mapTipTitle"></div>
+            <div class="map-tooltip-desc" id="mapTipDesc"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollProgress"></div></div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+</button>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+</div>
+
+
+
+<!-- Sound Toggle -->
+<button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="مؤثرات صوتية">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" id="soundWaves"/>
+    </svg>
+</button>
+
+<!-- AI Chatbot -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <div class="chat-toggle-badge">🤖</div>
+</button>
+
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-avatar">👁️</div>
+        <div class="chat-header-info">
+            <h4>حورس — مرشدك للتاريخ</h4>
+            <span>● متصل الآن</span>
+        </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">مرحبًا! أنا حورس، مرشدك في رحلة التاريخ المصري 🏛️ اسألني عن أي شيء يتعلق بالحضارة الفرعونية — الأهرامات، الفراعنة، المعابد، أو حتى الهيروغليفية!</div>
+    </div>
+    <div class="chat-suggestions" id="chatSuggestions">
+        <button class="chat-suggestion" onclick="askSuggestion(this)">من بنى الأهرامات؟</button>
+        <button class="chat-suggestion" onclick="askSuggestion(this)">من هو أبو الهول؟</button>
+        <button class="chat-suggestion" onclick="askSuggestion(this)">ما هي الهيروغليفية؟</button>
+        <button class="chat-suggestion" onclick="askSuggestion(this)">أخبرني عن توت عنخ آمون</button>
+    </div>
+    <div class="chat-input-area">
+        <input class="chat-input" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="chat-send" onclick="sendMsg()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-logo">تراث مصر</div>
+    <div class="footer-text">صُنع بـ ❤️ بواسطة يوسف الجندي</div>
+    <div class="footer-text" style="margin-top:0.3rem;font-size:0.78rem;opacity:0.6">© ٢٠٢٦ يوسف الجندي — جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+    // Loading
+    window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('loadingScreen').classList.add('hidden'), 1800);
+    });
+
+    // Stars
+    (function() {
+        const c = document.getElementById('starsContainer');
+        for (let i = 0; i < 150; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+            s.style.animationDelay = Math.random() * 4 + 's';
+            s.style.width = s.style.height = (1 + Math.random() * 2) + 'px';
+            c.appendChild(s);
+        }
+    })();
+
+    // Cursor glow
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', e => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 80));
+
+    // Active nav
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        secs.forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.id; });
+        links.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + cur); });
+    });
+
+    // Hero particles
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let pts = [];
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize(); addEventListener('resize', resize);
+
+    class P {
+        constructor() { this.reset(); }
+        reset() {
+            this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+            this.sz = Math.random() * 2 + 0.5; this.sx = (Math.random() - 0.5) * 0.3;
+            this.sy = -Math.random() * 0.5 - 0.1; this.op = Math.random() * 0.5 + 0.1;
+            this.life = 0; this.ml = 200 + Math.random() * 300;
+        }
+        update() { this.x += this.sx; this.y += this.sy; this.life++; if (this.life > this.ml) this.reset(); }
+        draw() {
+            const f = Math.min(this.life / 50, (this.ml - this.life) / 50, 1);
+            ctx.beginPath(); ctx.arc(this.x, this.y, this.sz, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212,168,71,${this.op * f})`; ctx.fill();
+        }
+    }
+    for (let i = 0; i < 80; i++) pts.push(new P());
+    (function anim() { ctx.clearRect(0, 0, canvas.width, canvas.height); pts.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(anim); })();
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.monument-card, .stat-card').forEach(el => obs.observe(el));
+
+    // Scenes
+    let cs = 0;
+    const scenes = document.querySelectorAll('.scene');
+    const dots = document.querySelectorAll('.scene-dot');
+    let timer;
+
+    function goToScene(i) {
+        scenes[cs].classList.remove('active'); dots[cs].classList.remove('active');
+        cs = i;
+        scenes[cs].classList.add('active'); dots[cs].classList.add('active');
+        spawnSand(); resetTimer();
+    }
+
+    function changeScene(d) {
+        let n = cs + d;
+        if (n < 0) n = scenes.length - 1;
+        if (n >= scenes.length) n = 0;
+        goToScene(n);
+    }
+
+    function resetTimer() { clearInterval(timer); timer = setInterval(() => changeScene(1), 6000); }
+    resetTimer();
+
+    function spawnSand() {
+        for (let i = 0; i < 15; i++) {
+            const p = document.createElement('div');
+            p.className = 'sand-particle';
+            p.style.left = innerWidth / 2 + 'px';
+            p.style.top = innerHeight / 2 + 'px';
+            p.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+            p.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+            p.style.animationDelay = Math.random() * 0.3 + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1800);
+        }
+    }
+
+    // Counters
+    const sObs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) {
+            const el = e.target, t = +el.dataset.target;
+            let c = 0; const st = t / 60;
+            const iv = setInterval(() => { c += st; if (c >= t) { c = t; clearInterval(iv); } el.textContent = Math.floor(c).toLocaleString('ar-EG'); }, 25);
+            sObs.unobserve(el);
+        }
+    }), { threshold: 0.5 });
+    document.querySelectorAll('.stat-value[data-target]').forEach(el => sObs.observe(el));
+
+    // Smooth anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) {
+        e.preventDefault(); const t = document.querySelector(this.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+
+    // Parallax
+    document.querySelectorAll('.card-visual').forEach(c => {
+        c.addEventListener('mousemove', e => {
+            const r = c.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            const img = c.querySelector('.card-img');
+            if (img) img.style.transform = `scale(1.08) translate(${x * 10}px, ${y * 10}px)`;
+        });
+        c.addEventListener('mouseleave', () => { const img = c.querySelector('.card-img'); if (img) img.style.transform = ''; });
+    });
+
+    // Touch swipe
+    let tx = 0;
+    const sh = document.getElementById('showcase');
+    sh.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+    sh.addEventListener('touchend', e => { const d = tx - e.changedTouches[0].clientX; if (Math.abs(d) > 50) changeScene(d > 0 ? 1 : -1); });
+
+    // Keyboard
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') changeScene(-1); if (e.key === 'ArrowRight') changeScene(1); });
+
+    // ===== AI CHATBOT =====
+    const egyptKB = {
+        'اهرام|أهرام|اهرامات|أهرامات|pyramid|pyramids': 'الأهرامات هي أعجوبة الدنيا الوحيدة الباقية! 🏛️ بُنيت في الجيزة خلال الأسرة الرابعة (حوالي ٢٥٨٠ ق.م). الهرم الأكبر بناه الملك خوفو واستغرق حوالي ٢٠ عامًا، واستُخدم فيه أكثر من ٢.٣ مليون كتلة حجرية. أما الهرم الأوسط فبناه خفرع، والهرم الأصغر بناه منكاورع.',
+        'ابو الهول|أبو الهول|sphinx': 'أبو الهول هو تمثال ضخم برأس إنسان وجسد أسد 🦁 نُحت من صخرة واحدة طولها ٧٣ مترًا وارتفاعها ٢٠ مترًا. يقع أمام أهرامات الجيزة ويعتقد أنه بُني في عهد الفرعون خفرع (حوالي ٢٥٠٠ ق.م). كانت القدماء يعتقدون أنه حارس المقابر الملكية.',
+        'توت|توت عنخ|عنخ آمون|tutankhamun|tut': 'توت عنخ آمون هو فرعون صغير عاش في القرن ١٤ ق.م وتوفي عن عمر ١٩ عامًا تقريبًا 👑 اكتُشفت مقبرته عام ١٩٢٢ على يد عالم الآثار هوارد كارتر. كانت المقبرة سليمة تقريبًا وضمت قناعه الذهبي الشهير وكنوز لا تُقدَّر بثمن!',
+        'كرنك|معبد الكرنك|karnak': 'معبد الكرنك هو أكبر مجمع معابدي في العالم القديم 🏗️ بُني على مدى ٢٠٠٠ عام! صالة الأعمدة الكبرى تضم ١٣٤ عمودًا ضخمًا، بعضها يرتفع لـ ٢٣ مترًا. كان مخصصًا لعبادة الإله آمون رع.',
+        'وادي الملوك|valley of the kings': 'وادي الملوك هو مقبرة الفراعنة في طيبة (الأقصر حاليًا) ⚱️ يضم ٦٣ مقبرة ملكية، أبرزها مقبرة توت عنخ آمون. استُخدم كمقبرة ملكية لأكثر من ٥٠٠ عام خلال الدولة الحديثة (١٥٣٩-١٠٧٥ ق.م).',
+        'فيلة|philae|معبد فيلة': 'معبد فيلة هو معبد رائع على جزيرة في أسوان 🌊 أُطلق عليه "لؤلؤة النيل". كان مخصصًا لعبادة الإلهة إيزيس. أنقذه اليونسكو من الغرق عام ١٩٧٠ ونُقل حجرًا بحجر إلى جزيرة أجليكا القريبة.',
+        'أبو سمبل|abu simbel': 'أبو سمبل هو معبد مذهل حفره رمسيس الثاني في قلب الجبل 🏔️ يضم أربعة تماثيل ضخمة للفرعون على واجهته بارتفاع ٢٠ مترًا. في القرن العشرين، تم نقل المعبد بالكامل لحمايته من مياه السد العالي — إنجاز هندسي مذهل!',
+        'هيروغليف|hieroglyph|هيروغليفية': 'الهيروغليفية هي نظام الكتابة المصري القديم 📜 تتكون من أكثر من ٧٠٠ رمز، تمثل أصواتًا وكلمات وأفكارًا. فُكّ شفرتها عام ١٨٢٢ على يد العالم الفرنسي شامبليون باستخدام حجر رشيد.',
+        'رمسيس|ramses|رمسيس الثاني': 'رمسيس الثاني هو أعظم فراعنة مصر 👑 حكم لأكثر من ٦٦ عامًا (١٢٧٩-١٢١٣ ق.م) وقاد حملات عسكرية كبرى وبنى معابد ضخمة مثل أبو سمبل. عاش أكثر من ٩٠ عامًا وأنجب أكثر من ١٠٠ طفل!',
+        'كليوباترا|cleopatra': 'كليوباترا السابعة كانت آخر فراعنة مصر 👑 حكمت من ٥١ إلى ٣٠ ق.م. كانت ذكية ومتعددة اللغات وتحدثت تسع لغات! اشتهرت بعلاقاتها مع يوليوس قيصر ومارك أنطوني. انتهى حكمها بضم مصر للإمبراطورية الرومانية.',
+        'نفرتيتي|nefertiti': 'نفرتيتي هي ملكة مصرية أسطورية جمالها ⭐ كانت الزوجة الكبرى للفرعون أخناتون في القرن ١٤ ق.م. تمثالها النصفي الشهير الموجود في برلين يُعد من أروع الأعمال الفنية في التاريخ.',
+        'خوفو|khufu': 'الفرعون خوفو هو باني الهرم الأكبر 🏛️ حكم خلال الأسرة الرابعة (حوالي ٢٥٨٠ ق.م). هرمه هو الأكبر في العالم بارتفاع أصلي ١٤٦ مترًا، ويُعد أعجوبة الدنيا الوحيدة الباقية.',
+        'نهر النيل|النيل|nile': 'نهر النيل هو شريان الحياة لمصر 🌊 يبلغ طوله ٦٦٥٠ كم وهو أطول أنهار العالم. ربط المصريون القدماء حضارتهم كلها بفيضانه السنوي الذي كان يخصب الأرض. سموه "آب الحياة".',
+        'مومياء|mummy|موميا': 'التحنيط هو فن حفظ الجسد بعد الوفاة 💀 كان المصريون القدمون يؤمنون بالحياة الآخرة، فطوّروا تقنيات التحنيط على مدى آلاف السنين. كانت العملية تستغرق ٧٠ يومًا وتشمل إزالة الأعضاء وتجفيف الجسم بالملح (النطرون).',
+        'سقارة|saqqara|ساكارا': 'سقارة هي أقدم مقبرة ملكية في مصر 🏛️ يوجد فيها هرم زوسر المدرج الذي صممه المهندس إمحوتب حوالي ٢٦٥٠ ق.م — أقدم بناء حجري ضخم في التاريخ! إمحوتب هو أول مهندس معروف بالاسم في التاريخ.',
+        'حجر رشيد|rosetta': 'حجر رشيد هو لوحة حجرية تحتوي على نص بثلاث لغات 📜 هيروغليفية وديموطيقية ويونانية. اكتُشف عام ١٧٩٩ وفكّ به شامبليون رموز الهيروغليفية عام ١٨٢٢. محفوظ حاليًا في المتحف البريطاني.',
+        'ازيس|إيزيس|isis': 'إيزيس هي إلهة السحر والأمومة في الديانة المصرية القديمة ✨ كانت زوجة أوزيريس وأم حورس. عُبدت على نطاق واسع وكانت رمزًا للوفاء والحب. معبد فيلة كان مخصصًا لعبادتها.',
+        'أوزيريس|osiris': 'أوزيريس هو إله العالم السابق والحاكم الأبدي 🌅 بحسب الأسطورة، قتله أخوه ست ومزّقه، لكن إيزيس أعادته للحياة. أصبح حاكم العالم الآخر وقاضي الموتى.',
+        'حورس|horus': 'حورس هو إله السماء والملكية 🦅 ابن أوزيريس وإيزيس. صوّره المصريون القدماء بصقر أو بإنسان برأس صقر. عين حورس (العين الأصلية) هي أقوى تميمة في الحضارة المصرية.',
+    };
+
+    const defaultResponses = [
+        'سؤال رائع! 🤔 الحضارة المصرية مليئة بالأسرار — حاول أن تسألني عن فرعون معين أو معبد أو طقوس التحنيط!',
+        'هذا موضوع شيّق! 🏛️ المصريون القدماء كانوا متقدمين بشكل مذهل. اسألني عن شيء أكثر تحديدًا وسأحاول مساعدتك!',
+        'أنا متخصص في التاريخ المصري القديم ⭐ جرب أن تسألني عن: الأهرامات، أبو الهول، توت عنخ آمون، رمسيس الثاني، أو الهيروغليفية!',
+        'لم أجد إجابة دقيقة في قاعدة بياناتي 🤖 لكن يمكنك تجربة أسئلة عن: الفراعنة، المعابد، الحياة اليومية، أو الدين المصري القديم.',
+    ];
+
+    function toggleChat() {
+        const w = document.getElementById('chatWindow');
+        const b = document.getElementById('chatToggle');
+        w.classList.toggle('open');
+        b.classList.toggle('open');
+        if (w.classList.contains('open')) {
+            document.getElementById('chatInput').focus();
+            const badge = b.querySelector('.chat-toggle-badge');
+            if (badge) badge.style.display = 'none';
+        }
+    }
+
+    function askSuggestion(btn) {
+        const txt = btn.textContent;
+        document.getElementById('chatInput').value = txt;
+        sendMsg();
+    }
+
+    function sendMsg() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMsg(text, 'user');
+        input.value = '';
+
+        // Show typing indicator
+        const msgs = document.getElementById('chatMessages');
+        const typing = document.createElement('div');
+        typing.className = 'chat-typing';
+        typing.id = 'typingIndicator';
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        msgs.appendChild(typing);
+        msgs.scrollTop = msgs.scrollHeight;
+
+        // Hide suggestions after first message
+        document.getElementById('chatSuggestions').style.display = 'none';
+
+        setTimeout(() => {
+            const el = document.getElementById('typingIndicator');
+            if (el) el.remove();
+            const answer = getAnswer(text);
+            addMsg(answer, 'bot');
+        }, 800 + Math.random() * 700);
+    }
+
+    function addMsg(text, sender) {
+        const msgs = document.getElementById('chatMessages');
+        const div = document.createElement('div');
+        div.className = 'chat-msg ' + sender;
+        div.textContent = text;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function getAnswer(query) {
+        const q = query.toLowerCase();
+        for (const [keywords, answer] of Object.entries(egyptKB)) {
+            const keys = keywords.split('|');
+            if (keys.some(k => q.includes(k.toLowerCase()))) return answer;
+        }
+        return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+    }
+
+    // ===== SCROLL PROGRESS =====
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        document.getElementById('scrollProgress').style.width = (scrollY / h * 100) + '%';
+    });
+
+    // ===== BACK TO TOP =====
+    window.addEventListener('scroll', () => {
+        document.getElementById('backToTop').classList.toggle('visible', scrollY > 600);
+    });
+
+    // ===== LIGHTBOX =====
+    const lightboxImages = [];
+    let lbIndex = 0;
+    document.querySelectorAll('.card-img').forEach((img, i) => {
+        lightboxImages.push(img.src.replace('w=800', 'w=1600'));
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => { lbIndex = i; openLightbox(); });
+    });
+    function openLightbox() {
+        const lb = document.getElementById('lightbox');
+        document.getElementById('lightboxImg').src = lightboxImages[lbIndex];
+        lb.classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    function lightboxNav(dir) {
+        lbIndex = (lbIndex + dir + lightboxImages.length) % lightboxImages.length;
+        document.getElementById('lightboxImg').src = lightboxImages[lbIndex];
+    }
+    document.addEventListener('keydown', e => {
+        if (!document.getElementById('lightbox').classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lightboxNav(1);
+        if (e.key === 'ArrowRight') lightboxNav(-1);
+    });
+
+    // ===== QUIZ =====
+    const quizData = [
+        { q: 'من بني الهرم الأكبر في الجيزة؟', opts: ['خفرع', 'خوفو', 'منكاورع', 'زوسر'], ans: 1 },
+        { q: 'ما هو طول أبو الهول تقريبًا؟', opts: ['٢٠ متر', '٤٠ متر', '٧٣ متر', '١٠٠ متر'], ans: 2 },
+        { q: 'كم عدد الأعمدة في صالة الكرنك الكبرى؟', opts: ['٧٠', '١٠٠', '١٣٤', '٢٠٠'], ans: 2 },
+        { q: 'في أي عام اكتُشفت مقبرة توت عنخ آمون؟', opts: ['١٨٩١', '١٩٢٢', '١٩٤٥', '١٨٧٥'], ans: 1 },
+        { q: 'من فك رموز الهيروغليفية؟', opts: ['هوارد كارتر', 'شامبليون', 'فلندرز بيتري', 'بيلزوني'], ans: 1 },
+        { q: 'كم عامًا حكم رمسيس الثاني؟', opts: ['٣٠ عامًا', '٤٤ عامًا', '٦٦ عامًا', '٨٠ عامًا'], ans: 2 },
+        { q: 'أين يقع معبد فيلة؟', opts: ['الأقصر', 'الجيزة', 'أسوان', 'الإسكندرية'], ans: 2 },
+        { q: 'ما اسم المهندس الذي صمم هرم زوسر المدرج؟', opts: ['إمحوتب', 'سننمو', 'حمحتب', 'نفرمارع'], ans: 0 },
+        { q: 'كم لغة كانت تتحدثها كليوباترا؟', opts: ['٣', '٥', '٧', '٩'], ans: 3 },
+        { q: 'ما هو أطول نهر في العالم؟', opts: ['الفرات', 'النيل', 'الأمازون', 'المسيسيبي'], ans: 1 },
+    ];
+    let quizIdx = 0, quizScore = 0, quizAnswered = false;
+    function renderQuiz() {
+        const card = document.getElementById('quizCard');
+        if (quizIdx >= quizData.length) {
+            const pct = Math.round(quizScore / quizData.length * 100);
+            const emoji = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '📚';
+            card.innerHTML = `<div class="quiz-result">
+                <div style="font-size:4rem">${emoji}</div>
+                <div class="quiz-score">${quizScore}/${quizData.length}</div>
+                <div class="quiz-score-label">${pct >= 80 ? 'أنت فرعون التاريخ! 👑' : pct >= 50 ? 'ممتاز! معلوماتك جيدة 🌟' : 'تحتاج مزيدًا من القراءة 📖'}</div>
+                <button class="quiz-restart" onclick="quizIdx=0;quizScore=0;renderQuiz()">أعد الاختبار 🔄</button>
+            </div>`;
+            return;
+        }
+        const d = quizData[quizIdx];
+        const letters = ['أ', 'ب', 'ج', 'د'];
+        let progress = '';
+        for (let i = 0; i < quizData.length; i++) {
+            const cls = i < quizIdx ? 'done' : i === quizIdx ? 'current' : '';
+            progress += `<div class="quiz-progress-dot ${cls}"></div>`;
+        }
+        card.innerHTML = `<div class="quiz-progress">${progress}</div>
+            <div class="quiz-q-num">السؤال ${quizIdx + 1} من ${quizData.length}</div>
+            <div class="quiz-question">${d.q}</div>
+            <div class="quiz-options">${d.opts.map((o, i) =>
+                `<button class="quiz-option" onclick="answerQuiz(${i})" data-i="${i}">
+                    <span class="quiz-option-letter">${letters[i]}</span>${o}
+                </button>`).join('')}</div>`;
+        quizAnswered = false;
+    }
+    function answerQuiz(i) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const d = quizData[quizIdx];
+        document.querySelectorAll('.quiz-option').forEach((btn, idx) => {
+            btn.style.pointerEvents = 'none';
+            if (idx === d.ans) btn.classList.add('correct');
+            if (idx === i && i !== d.ans) btn.classList.add('wrong');
+        });
+        if (i === d.ans) quizScore++;
+        setTimeout(() => { quizIdx++; renderQuiz(); }, 1200);
+    }
+    renderQuiz();
+
+    // ===== HIEROGLYPH TRANSLATOR =====
+    const hieroMap = {
+        'ا':'𓇋','أ':'𓄿','إ':'𓇋','آ':'𓇋','ب':'𓃀','ت':'𓏏','ث':'𓎛','ج':'𓆼','ح':'𓎛','خ':'𓐍',
+        'د':'𓂧','ذ':'𓂧','ر':'𓂋','ز':'𓊪','س':'𓋴','ش':'𓈙','ص':'𓊃','ض':'𓂝','ط':'𓍿','ظ':'𓂜',
+        'ع':'𓂝','غ':'𓐍','ف':'𓆑','ق':'𓈎','ك':'𓎡','ل':'𓃭','م':'𓅓','ن':'𓈖','ه':'𓉔','و':'𓏲',
+        'ي':'𓇌','ئ':'𓇌','ة':'𓏏','ء':'𓂝',
+        'A':'𓄿','B':'𓃀','C':'𓎡','D':'𓂧','E':'𓇋','F':'𓆑','G':'𓎛','H':'𓉔',
+        'I':'𓇋','J':'𓆼','K':'𓎡','L':'𓃭','M':'𓅓','N':'𓈖','O':'𓏲','P':'𓊪',
+        'Q':'𓈎','R':'𓂋','S':'𓋴','T':'𓏏','U':'𓏲','V':'𓆑','W':'𓏲','X':'𓐍',
+        'Y':'𓇌','Z':'𓊪','0':'𓐄','1':'𓏤','2':'𓏡','3':'𓏼','4':'𓎔','5':'𓎆',
+        '6':'𓎆𓏤','7':'𓎆𓏡','8':'𓎆𓏼','9':'𓎆𓎔'
+    };
+    function translateHiero() {
+        const input = document.getElementById('hieroInput').value;
+        const output = document.getElementById('hieroOutput');
+        if (!input.trim()) {
+            output.innerHTML = '<span class="hieroglyph-placeholder">𓂀 اكتب شيئًا لتراه بالهيروغليفية 𓁹</span>';
+            return;
+        }
+        output.innerHTML = [...input].map((ch, i) => {
+            const h = hieroMap[ch] || ch;
+            return `<span class="hieroglyph-char" style="animation-delay:${i * 0.06}s">${h}</span>`;
+        }).join('');
+    }
+
+    // ===== INTERACTIVE MAP =====
+    let mapTipTimer = null;
+    function showMapTip(e, el) {
+        clearTimeout(mapTipTimer);
+        const tip = document.getElementById('mapTooltip');
+        const name = el.dataset.name;
+        const desc = el.dataset.desc;
+        document.getElementById('mapTipTitle').textContent = name;
+        document.getElementById('mapTipDesc').textContent = desc;
+        const dot = el.querySelector('.map-dot');
+        const dotRect = dot.getBoundingClientRect();
+        const tipW = tip.offsetWidth || 200;
+        const tipH = tip.offsetHeight || 60;
+        let left = dotRect.left + dotRect.width / 2 - tipW / 2;
+        let top = dotRect.top - tipH - 12;
+        if (left < 8) left = 8;
+        if (left + tipW > window.innerWidth - 8) left = window.innerWidth - tipW - 8;
+        if (top < 8) top = dotRect.bottom + 12;
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+        tip.classList.add('visible');
+    }
+    function hideMapTip() {
+        mapTipTimer = setTimeout(() => {
+            document.getElementById('mapTooltip').classList.remove('visible');
+        }, 100);
+    }
+    // Add touch + click support for map points
+    document.querySelectorAll('.map-point').forEach(point => {
+        point.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.map-point').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            showMapTip(e, this);
+        }, { passive: false });
+        point.addEventListener('touchend', function(e) {
+            clearTimeout(mapTipTimer);
+            mapTipTimer = setTimeout(() => {
+                document.getElementById('mapTooltip').classList.remove('visible');
+                this.classList.remove('active');
+            }, 3000);
+        });
+        point.addEventListener('click', function(e) {
+            const tip = document.getElementById('mapTooltip');
+            const isShowing = tip.classList.contains('visible') && document.getElementById('mapTipTitle').textContent === this.dataset.name;
+            if (isShowing) {
+                tip.classList.remove('visible');
+            } else {
+                showMapTip(e, this);
+            }
+        });
+    });
+    // Close tooltip on outside click
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.map-point') && !e.target.closest('.map-tooltip')) {
+            document.getElementById('mapTooltip').classList.remove('visible');
+        }
+    });
+
+    // ===== SOUND EFFECTS =====
+    let soundOn = false;
+    let audioCtx, windGain;
+    function toggleSound() {
+        soundOn = !soundOn;
+        document.getElementById('soundToggle').classList.toggle('muted', !soundOn);
+        const waves = document.getElementById('soundWaves');
+        if (waves) waves.style.opacity = soundOn ? '1' : '0';
+        if (soundOn) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                // Desert wind ambience
+                const bufSize = audioCtx.sampleRate * 2;
+                const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+                const data = buf.getChannelData(0);
+                for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1);
+                const src = audioCtx.createBufferSource();
+                src.buffer = buf; src.loop = true;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass'; filter.frequency.value = 200;
+                windGain = audioCtx.createGain();
+                windGain.gain.value = 0.04;
+                src.connect(filter); filter.connect(windGain); windGain.connect(audioCtx.destination);
+                src.start();
+            } else { audioCtx.resume(); windGain.gain.value = 0.04; }
+        } else if (windGain) { windGain.gain.value = 0; }
+    }
+    document.getElementById('soundToggle').classList.add('muted');
+</script>
+<script>
+    // ===== VIRTUAL TOUR (Navigate to Google Maps) =====
+    const monumentUrls = {
+        pyramids: 'https://www.google.com/maps/place/Great+Pyramid+of+Giza/@29.9792,31.1342,17z/data=!3m1!4b1!4m6!3m5!1s0x14584587ac910449:0x6c3b7c4d8c8f0b0!8m2!3d29.9792!4d31.1342!16zL20vMDFfNTVz',
+        sphinx: 'https://www.google.com/maps/place/Great+Sphinx+of+Giza/@29.9753,31.1376,17z/data=!3m1!4b1!4m6!3m5!1s0x145845878e6c0a0d:0x6c3b7c4d8c8f0b0!8m2!3d29.9753!4d31.1376!16zL20vMDFfNTVz',
+        karnak: 'https://www.google.com/maps/place/Karnak+Temple/@25.7188,32.6573,17z/data=!3m1!4b1!4m6!3m5!1s0x144913b7a0e6c0a1:0x6c3b7c4d8c8f0b0!8m2!3d25.7188!4d32.6573!16zL20vMDFfNTVz',
+        valley: 'https://www.google.com/maps/place/Valley+of+the+Kings/@25.7497,32.6014,17z/data=!3m1!4b1!4m6!3m5!1s0x144913b7a0e6c0a1:0x6c3b7c4d8c8f0b0!8m2!3d25.7497!4d32.6014!16zL20vMDFfNTVz',
+        philae: 'https://www.google.com/maps/place/Philae+Temple/@24.0257,32.8847,17z/data=!3m1!4b1!4m6!3m5!1s0x144913b7a0e6c0a1:0x6c3b7c4d8c8f0b0!8m2!3d24.0257!4d32.8847!16zL20vMDFfNTVz',
+        abuSimbel: 'https://www.google.com/maps/place/Abu+Simbel+Temples/@22.6369,31.2608,17z/data=!3m1!4b1!4m6!3m5!1s0x144913b7a0e6c0a1:0x6c3b7c4d8c8f0b0!8m2!3d22.6369!4d31.2608!16zL20vMDFfNTVz',
+    };
+    function openVtour(monumentName) {
+        const url = monumentUrls[monumentName] || monumentUrls.pyramids;
+        window.open(url, '_blank');
+    }
+</script>
+</body>
+</html>
